@@ -1,0 +1,54 @@
+---
+title: "Alien crayfishes in Flanders"
+format: dashboard
+editor: source
+---
+
+```{r}
+#| include: false
+
+# Load libraries:
+library(rgbif)          # to get GBIF data
+library(tidyverse)      # to do datascience
+library(here)           # to work easily with paths
+library(sf)             # to work with geospatial vector data
+library(leaflet)        # to make dynamic maps
+```
+
+```{r}
+#| include: false
+crayfishes <- data.frame(
+  species = c(
+    "Faxonius limosus",
+    "Faxonius virilis",
+    "Pontastacus leptodactylus",
+    "Pacifastacus leniusculus",
+    "Procambarus clarkii",
+    "Procambarus virginalis",
+    "Procambarus acutus"),
+  taxonKey = c(
+    "7TVRJ",
+    "7TVTY",
+    "7WKSK",
+    "7W7FR",
+    "7WLRT",
+    "7WLYV",
+    "7WLQN"
+  )
+)
+```
+
+```{r}
+# Get start eventDate
+start_date <- lubridate::as_date(Sys.Date() - lubridate::dyears(1))
+# Get occurrences from GBIF
+cray_gbif <- rgbif::occ_search(
+  taxonKey = paste(crayfishes$taxonKey, collapse = ";"),
+  country = "BE",
+  gadmGid = "BEL.2_1", # Flanders
+  year = lubridate::year(Sys.Date()),
+  eventDate = sprintf("%s;%s",start_date,Sys.Date())
+)
+# Get the data
+cray_df <- cray_gbif$data
+```

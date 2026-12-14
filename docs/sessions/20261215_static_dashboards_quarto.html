@@ -1,0 +1,341 @@
+---
+layout: presentation
+title: Static dashboards with Quarto
+---
+
+class: center, middle
+
+![:scale 30%]({{ site.baseurl}}/assets/images/coding_club_logo_1.png)
+
+
+<!--  Adjust the day, month  -->
+# 15 DECEMBER 2026
+
+## INBO coding club
+
+<!--  Adjust the room number and name  -->
+Herman Teirlinck Building<br>
+01.72 - Kaat Tilley
+
+---
+class: left, top
+
+# Reminders
+
+1. Did we confirm the room reservation on the _roomie_?
+2. Did we start the recording?
+
+---
+class: center, middle
+
+<!-- Create a new badge using Inkscape or other programs based on the assets/images/coding_club_badges.svg file -->
+  ![:scale 90%]({{ site.baseurl}}/assets/images/20261215/20261215_badge.png)
+
+---
+class: left, top
+
+# Quarto
+
+Before speaking about dashboards, let's introduce Quarto.
+
+[Quarto](https://quarto.org/) is an open-source scientific and technical publishing system.
+
+It allows you to write website/blogs, dashboards, articles, presentations, books, ...
+
+Quarto creates (static and dynamic) content with [R](https://quarto.org/docs/computations/r.html), [Python](https://quarto.org/docs/computations/python.html), [Julia],(https://quarto.org/docs/computations/julia.html) and [Observable JS](https://quarto.org/docs/computations/ojs.html).
+
+So, you can create, among others, **R dashboards** with **Quarto**! Check the extensive [Quarto Dashboards](https://quarto.org/docs/dashboards/) guide.
+
+
+.center[![:scale 70%]({{ site.baseurl}}/assets/images/
+20261215/20261215_quarto.png)]
+---
+class: left, top
+
+# Why static dashboards?
+
+- **Quick**: easy to create and share
+- **Reproducible**: code and data are together
+- **Interactive** to a certain extent: crosstalk, plotly, leaflet, etc.
+- **Customizable**
+- **Free**: no need to pay for a dashboarding tool or hosting services, e.g. Shinyapps.io, Tableau, PowerBI, etc.
+
+---
+class: left, top
+
+# Dynamic dashboards
+
+"Static" is the opposite of "dynamic". A dynamic dashboard is a fully interactive dashboard, where some parts change (react) when you change others. For example, you change the "input" from a drop-down menu and a bar plot in the same page changes immediately.
+
+Unfortunately, R is not the best programming language to create dynamic (= interactive) dashboards, simply because R was not originally meant to be used for web development. That's why you need [Shiny](https://shiny.posit.co/r/getstarted/shiny-basics/lesson1/) for dynamic dashboards. But hosting Shiny apps is not free, unless you create small dashboards for yourself or very few people. Do you want to do some serious web development? Learn Java Script (JS). Or...
+
+Do you know that you can create interactive Shiny-like dashboards with **Quarto** + **Observable JS**?
+
+---
+class: left, top
+
+# Quarto + Observable JS
+
+- [Observable JS](https://observablehq.com/), or just Observable: a platform to create and share data visualizations and dashboards. Observable is distinguished by its reactive runtime, which is especially well suited for interactive data exploration and analysis. It is free and open-source. You can use it to create interactive dashboards, like Shiny, but with JavaScript.
+- You can use Observable JS in Quarto. Check in particular the [Observable JS](https://quarto.org/docs/interactive/ojs/) Quarto documentation.
+- Do you need an example to be convinced? Check the [Palmer Penguins example](https://quarto.org/docs/interactive/ojs/examples/penguins.html) to start with. Check this [Youtube video tutorial](https://www.youtube.com/watch?v=1k1ExCgzXl0) to create a Spotify related dashboard using Observable JS, GitHub Actions, and GitHub Pages. See [code repository](https://github.com/melissavanbussel/spotify-dashboard). Spoiler: she uses chatGPT for some steps.
+
+
+.center[![:scale 70%]({{ site.baseurl}}/assets/images/
+20261215/20261215_observable.png)]
+---
+class: left, top
+
+# Examples of Quarto static dashboards in R
+
+- MyNorfolk Requests: [dashboard](https://grrrck.quarto.pub/mynorfolk-dash/#) and [code](https://github.com/gadenbuie/mynorfolk-dash/blob/main/index.qmd).
+- Labor and Delivery Dashboard from the Grey-Sloan Memorial Hospital: [dashboard](https://mine-cetinkaya-rundel.github.io/ld-dashboard/) and [code](https://github.com/mine-cetinkaya-rundel/ld-dashboard/blob/main/dashboard.qmd). Data related to October 2023.
+- Recent Earthquakes in Aotearoa New Zealand*: [dashboard](https://pub.demo.posit.team/public/nz-quakes/quakes.html) and [code](https://pub.demo.posit.team/public/nz-quakes/quakes.html).
+
+.center[![:scale 100%]({{ site.baseurl}}/assets/images/
+20261215/20261215_example_r_static_dashboard.png)]
+
+<small>* This dashboard is even simple as useful and it is in my opinion very well made. It inspired me while creating the challenges of this coding club session.</small>
+---
+class: center, middle
+
+# How to get started?
+
+Check the [Each session setup](https://inbo.github.io/coding-club/gettingstarted.html#each-session-setup) to get started.
+
+# First time coding club?
+
+Check the [First time setup](https://inbo.github.io/coding-club/gettingstarted.html#first-time-setup) section to setup.
+
+---
+class: left, top
+
+![:scale 100%]({{ site.baseurl}}/assets/images/coding_club_sticky_concept.png)
+
+---
+class: center, top
+
+# Share your code during the coding session
+<!-- Create a new hackmd file and replace this link (twice!) -->
+Go to https://hackmd.io/_wQvrxgtRoa5a3cxpbOVbA?edit and start by adding your name in section "Participants".
+
+<iframe src="https://hackmd.io/_wQvrxgtRoa5a3cxpbOVbA?edit" height="400px" width="800px"></iframe>
+
+---
+class: left, top
+
+# Download data and code
+
+You can download the material of today:
+
+- automatically via `inborutils::setup_codingclub_session()`*
+
+- manually** from GitHub folder[coding-club/src/20261215](https://github.com/inbo/coding-club/tree/master/src/20261215)
+
+<br>
+
+<small> __\* Note__: you can use the date in "YYYYMMDD" format to download the coding club material of a specific day, e.g. run `setup_codingclub_session("20220428")` to download the coding club material of April, 28 2022. If date is omitted, i.e. `setup_codingclub_session()`, the date of today is used. For all options, check the [tutorial online](https://inbo.github.io/tutorials/tutorials/r_setup_codingclub_session/).</small>
+<br>
+<small> __\*\* Note__: check the getting started instructions on [how to download a single file](https://inbo.github.io/coding-club/gettingstarted.html#each-session-setup)</small>
+
+---
+class: left, top
+
+# Data and scripts description
+
+Today we will work with crayfishes GBIF observations data of the last year (365 days) in Flanders. We will get them on-the-fly, no data files to read.
+
+- [20261215_challenges.R](https://github.com/inbo/coding-club/blob/main/src/20261215/20261215_challenges.R): R script with the code you need to create all the elements of the dashboard.
+
+- [20261215_dashboard_v0.qmd](https://github.com/inbo/coding-club/blob/main/src/20261215/20261215_dashboard_v0.qmd): dashboard output of challenge 0. An empty dashboard, i.e. a quarto document (qmd) with only the chunk codes to get and process the GBIF data.
+
+---
+class: left, top
+
+Packages used today:
+
+```r
+library(rgbif)          # to get GBIF data
+library(tidyverse)      # to do datascience
+library(plotly)         # to create interactive web-based graphs
+library(sf)             # to work with geospatial vector data
+library(leaflet)        # to make dynamic maps
+library(DT)             # to display data frames as interactive(!) HTML tables
+```
+
+---
+class: left, top
+
+# Challenge 0: how to start a Quarto dashboard
+
+Do you know RStudio has a Quarto dashboard template to start with?
+
+- Open RStudio
+- Go to File > New File > Quarto document
+- Set title (e.g. "Alien crayfishes in Flanders") and choose HTML output
+- Click "Create"
+- Set `format: dashboard` in the **header** and save as `20261215_dashboard_v0.qmd`
+- Render the dashboard by clicking on "Render" button (with right arrow)
+
+What happens? Notice that the template was for a document not a dashboard! :-)
+So, Quarto just tried to fill all the space with all the elements: text, code and code output. Terminology: the shown "boxes" are actually called **cards**.
+
+
+A general Quarto tip: adding a **code chunk** by typing so many backticks is challenge on its own :-) The shortcut `Ctrl`+`Alt`+`I` helps.
+
+---
+class: left, top
+
+# Challenge 0: how to start a Quarto dashboard
+
+Let's prepare the dashboard by inserting code chunks to load packages, get GBIF data and do basic transformations. Do NOT **include** these chunks in the rendered dashboard. For example, the first code chunk for loading the libraries:
+
+```r
+#| include: false
+
+# Load libraries:
+library(rgbif)          # to get GBIF data
+library(tidyverse)      # to do datascience
+library(plotly)         # to create interactive web-based graphs
+library(sf)             # to work with geospatial vector data
+library(leaflet)        # to make dynamic maps
+library(DT)             # to display data frames as interactive(!) HTML tables
+```
+
+
+You should end up with something similar to `20261215_dashboard_v0.qmd`, which you can use as start point for solving the challenges and building up your dashboard.
+
+---
+background-image: url({{ site.baseurl}}/assets/images/background_challenge_1.png)
+class: left, top
+
+# Challenge 1: one page dashboard
+
+Let's create a dashboard called "Alien crayfishes in Flanders" using Quarto. You can save the qmd document as `20261215_alien_crayfishes_v1.qmd`.
+
+1. Use the code in `20261215_challenges.R` under "# Challenge 1" to generate a dashboard with a bar plot on the left and a map on the right. Tip: check the [Layout](https://quarto.org/docs/dashboards/layout.html#layout) section of "Using Dashboards" document.
+2. Replace the title in the bar plot with a **title card**. Tip: check section [Display Options](https://quarto.org/docs/dashboards/layout.html#display-options). Add also the title "100 most recent observations" to the card with the map.
+
+.center[![:scale 85%]({{ site.baseurl}}/assets/images/20261215/20261215_screenshot_output_challenge1.png)]
+
+---
+class: left, top
+
+# Intermezzo: rows and columns
+
+A page is divided into rows (the default) or columns. Rows can be split further into columns, and columns into rows. The default can be switched with the orientation setting in the YAML header:
+
+```
+format:
+  dashboard:
+    orientation: columns
+```
+
+.center[![:scale 85%]({{ site.baseurl}}/assets/images/20261215/20261215_dashboard_orientation.png)]
+
+---
+background-image: url({{ site.baseurl}}/assets/images/background_challenge_2.png)
+class: left, top
+
+# Challenge 2: value boxes and tabsets
+
+Use the code in 20261215_challenges.R under "Challenge 2" to **split the first column** as described here below. Do NOT change the column with the map. You can save the qmd document as `20261215_alien_crayfishes_v2.qmd`.
+
+1. Add two value boxes on top: the date of the last observation and the number of observations in the last month. Use the colors "primary" and "secondary" respectively. No icons. Tip: check the [Value boxes](https://quarto.org/docs/dashboards/data-display.html#value-boxes) section.
+2. Below the value boxes, create a tabset with the bar plot created in challenge 1 and a table of the 10 most recent observations. Place the tabset below the value boxes.
+3. The value boxes in the left columns should occupy less vertical space than the tabset. Assign to the value boxes an height of 25%.
+
+.center[![:scale 70%]({{ site.baseurl}}/assets/images/20261215/20261215_screenshot_output_challenge2.png)]
+
+---
+class: left, top
+
+## Intermezzo - dashboards in R before Quarto? flexdashboard
+
+Do you know that in 2024 we were not using Quarto for dashboards? We were still using the [flexdashboard](http://rstudio.github.io/flexdashboard/) R package! The biggest limitations of flexdashboard? You cannot combine Rmarkdown website functionality with flexdashboard, see this [old issue](https://github.com/rstudio/flexdashboard/issues/72). But also less flexibility in layout and styling.
+
+The reason the issue is still open is that the same company behind flexdashboard is in the meantime developing [Quarto](https://quarto.org/docs/)! Although flexdashboard is still maintained, we feel that Quarto is the _place-to-be_ for creating dashboards! Check the extensive [Quarto Dashboards](https://quarto.org/docs/dashboards/) guide. The syntax is quite similar to Quarto, of course, with the disadvantage that you cannot combine dashboards and standard Rmd documents in the same website.
+
+---
+background-image: url({{ site.baseurl}}/assets/images/background_challenge_3.png)
+class: left, top
+
+# Challenge 3: pages and textual content
+
+Up to now, we developed a single-page dashboard. Use the code in 20261215_challenges.R under "Challenge 3" to transform it to a two-page dashboard as described here below. You can save the qmd document as `20261215_alien_crayfishes_v3.qmd`.
+
+1. Add a second page with a table showing all the records. Name the first page "Recent". Name the second page "Data".
+
+2. In page 2, add text content within the cell. The markdown text to add is provided in 20261215_challenges.R as comment (lines start with `#`).
+3. There is still no INBO style for Quarto dashboards. Do you want to have it? I created a GitHub [issue](https://github.com/inbo/flandersqmd/issues/26) to ask it: give it a 👍 to show your interest. In the meantime, play with the available [themes](https://quarto.org/docs/dashboards/theming.html) and choose the one you like the most.
+4. Add yourself as author. Add a logo to the navigation bar. Use the link in the code as path: no need to download it! Add also the `leaf` icon on the right side of the navigation bar as hyperlink to the the INBO homepage (see link in code). Add also the Linkedin navigation button which should refer to INBO's Linkedin page (see code). Tip: check the [Navigation](https://quarto.org/docs/dashboards/layout.html#navigation) section.
+
+Check the next slide to see the expected output of this challenge.
+
+---
+background-image: url({{ site.baseurl}}/assets/images/background_challenge_3.png)
+class: left, top
+
+# Challenge 3: pages and textual content
+
+Example using the [`cosmo`](https://bootswatch.com/cosmo/) theme.
+
+.center[![:scale 100%]({{ site.baseurl}}/assets/images/20261215/20261215_screenshot_output_challenge3.png)]
+
+---
+class: left, top
+
+# Bonus challenge 1 - Publish the dashboard
+
+Publish the dashboard. Until 2025 we were doing it using RPubs. However,   [RPubs will retire soon](https://posit.co/blog/migrating-connect-cloud-posits-unified-publishing-solution), so maybe it's worth to get an account on [Posit Connect Cloud](https://connect.posit.cloud/), a cloud environment to easily showcase your Python and R content.
+
+.center[![:scale 100%]({{ site.baseurl}}/assets/images/20261215/20261215_posit_connect_cloud.png)]
+
+---
+class: left, top
+
+# Bonus challenge 2: quarto website embedding the dashboard
+
+Yes, you can think to have a dashboard within a website, why not? Check the [Bonus Challenge 2 from 24 Feb 2025](https://coding-club.inbo.be/sessions/20250224_static_dashboards.html#19). Check the ["Emerging trends for raccoon in Europe"](https://b-cubed-eu.github.io/euroraccoon/) website, which is a Quarto website embedding a Quarto dashboard.
+
+.center[![:scale 100%]({{ site.baseurl}}/assets/images/20261215/20261215_euroraccoon_website_with_dashboard.png)]
+
+---
+class: left, top
+
+# Package of the month - galah
+
+Do you know that you get access to the data of the [Flemish Biodiversity Portal](https://natuurdata.inbo.be/) in R? Yes, you can use the [galah](https://galah.ala.org.au/R/index.html) R package! Via authentication you can get data in R*. Feedback is appreciated. INBO contact point: our Dimi, Dimitri Brosens.
+
+.center[![:scale 80%]({{ site.baseurl}}/assets/images/20261215/20261215_galah.png)]
+
+<small> * Not everbody can get the data at point location for all datasets. If you are an INBO employee, yes, you can.
+
+---
+class: left, top
+
+# Resources
+
+- Edited video recording and solutions will be available soon.
+- [Quarto](https://quarto.org/) homepage.
+- [Quarto Dashboards](https://quarto.org/docs/dashboards/) documentation.
+- Examples of static dashboard in R with Quarto:
+  - MyNorfolk Requests: [dashboard](https://grrrck.quarto.pub/mynorfolk-dash/#) and [code](https://github.com/gadenbuie/mynorfolk-dash/blob/main/index.qmd).
+  - Labor and Delivery Dashboard from the Grey-Sloan Memorial Hospital: [dashboard](https://mine-cetinkaya-rundel.github.io/ld-dashboard/) and [code](https://github.com/mine-cetinkaya-rundel/ld-dashboard/blob/main/dashboard.qmd). Data related to October 2023.
+  - Recent Earthquakes in Aotearoa New Zealand: [dashboard](https://pub.demo.posit.team/public/nz-quakes/quakes.html) and [code](https://pub.demo.posit.team/public/nz-quakes/quakes.html).
+- [Observable](https://observablehq.com/) homepage.
+- Quarto documentation about [Observable](https://quarto.org/docs/interactive/ojs/).
+- [Palmer Penguins example](https://quarto.org/docs/interactive/ojs/examples/penguins.html) about using Observable and Quarto.
+- [flexdashboard](https://pkgs.rstudio.com/flexdashboard/index.html) package documentation. Maybe "oldschool", but vintage is cool, isn't?
+- Example of website embedding a dashboard: [euroraccoon GitHub repository](https://github.com/b-cubed-eu/euroraccoon) and its rendered [website](https://b-cubed-eu.github.io/euroraccoon/).
+
+---
+class: center, middle
+
+![:scale 30%]({{ site.baseurl}}/assets/images/coding_club_logo_1.png)
+
+<!--  Adjust the room and date  -->
+Room: 01.70 - Ferdinand Peeters<br>
+Date: __28/01/2027__, van 10:00 tot 12:30<br>
+Subject: **to be decided** <br>
+(registration announced via DG_useR@inbo.be)
