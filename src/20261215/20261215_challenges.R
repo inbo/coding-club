@@ -1,13 +1,12 @@
 # CHALLENGE 0 ####
 
 # Load libraries:
-# Load libraries:
 library(rgbif)          # to get GBIF data
-library(tidyverse)      # to do datascience
+library(tidyverse)      # to do data science
 library(plotly)         # to create interactive web-based graphs
 library(sf)             # to work with geospatial vector data
-library(leaflet)        # to make dynamic maps
-library(DT)             # to display data frames as interactive(!) HTML tables
+library(leaflet)        # to create dynamic maps
+library(DT)             # to display data frames as interactive HTML tables
 
 crayfishes <- data.frame(
   species = c(
@@ -136,7 +135,7 @@ DT::datatable(details_df)
 # prefix `https://www.gbif.org/occurrence/`, e.g.
 # [`https://www.gbif.org/occurrence/6063643450`](https://www.gbif.org/occurrence/6063643450).
 
-# Link to logo for dashboard
+# Link to the dashboard logo
 # https://github.com/inbo/craywatch/blob/da00924afe82be9eec3aac95b331a664f90db314/assets/images/logo.png?raw=true
 
 # Link to INBO homepage (EN)
