@@ -26,6 +26,39 @@ class: left, top
 2. Did we start the recording?
 
 ---
+class: left, top
+
+# Do you know that?
+
+**Early return**\*: exit a function as soon as the condition is handled. Handle edge cases first!
+
+Use early return as much as you can. Example:
+
+```
+my_well_written_function <- function(a) {
+  if (a > 0) {
+    # short branch, returning something and skipping the rest of the code
+    print("Edge case!")
+    return(a)
+    }
+  # "else" statement is not needed anymore
+  print("This part of the function should be the longest one.")
+}
+my_well_written_function(a = 1)
+> [1] "Edge case!"
+> [1] 1
+my_well_written_function(a = -1)
+[1] "This part of the function should be the longest one."
+```
+
+Why is early return "good practice"?
+
+- It reduces nesting
+- It makes code **easier** to **read** and **maintain**
+
+<small>* This slide refers to an issue of Thierry ([#26](https://github.com/inbo/coding-club/issues/26)).</small>
+
+---
 class: center, middle
 
 <!-- Create a new badge using Inkscape or other programs based on the assets/images/coding_club_badges.svg file -->
