@@ -12,8 +12,9 @@ library(rgbif)          # to get GBIF data
 library(tidyverse)      # to do datascience
 library(here)           # to work easily with paths
 library(sf)             # to work with geospatial vector data
-library(viridis)        # to get the inferno color palette
 library(leaflet)        # to make dynamic maps
+library(viridis)        # to use the inferno color palette
+library(DT)             # to display data frames as interactive(!) HTML tables
 ```
 
 ```{r}
