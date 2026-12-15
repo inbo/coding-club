@@ -1,0 +1,193 @@
+---
+title: "Alien crayfishes in Flanders"
+author: Damiano Oldoni
+format:
+  dashboard:
+    orientation: columns
+    theme: cosmo
+    logo: https://github.com/inbo/craywatch/blob/da00924afe82be9eec3aac95b331a664f90db314/assets/images/logo.png?raw=true
+    nav-buttons:
+      - icon: leaf
+        href: https://www.vlaanderen.be/inbo/home/
+        aria-label: INBO - Research Institute for Nature and Forest
+      - icon: linkedin
+        href: https://www.linkedin.com/company/inbo-research-institute-for-nature-and-forest/posts/
+        aria-label: Linkedin
+editor: source
+---
+
+```{r}
+#| include: false
+
+# Load libraries:
+library(rgbif)          # to get GBIF data
+library(tidyverse)      # to do datascience
+library(here)           # to work easily with paths
+library(sf)             # to work with geospatial vector data
+library(leaflet)        # to make dynamic maps
+library(viridis)        # to use the inferno color palette
+library(DT)             # to display data frames as interactive(!) HTML tables
+```
+
+```{r}
+#| include: false
+crayfishes <- data.frame(
+  species = c(
+    "Faxonius limosus",
+    "Faxonius virilis",
+    "Pontastacus leptodactylus",
+    "Pacifastacus leniusculus",
+    "Procambarus clarkii",
+    "Procambarus virginalis",
+    "Procambarus acutus"),
+  taxonKey = c(
+    "7TVRJ",
+    "7TVTY",
+    "7WKSK",
+    "7W7FR",
+    "7WLRT",
+    "7WLYV",
+    "7WLQN"
+  )
+)
+```
+
+```{r}
+# Get start eventDate
+start_date <- lubridate::as_date(Sys.Date() - lubridate::dyears(1))
+# Get occurrences from GBIF
+cray_gbif <- rgbif::occ_search(
+  taxonKey = paste(crayfishes$taxonKey, collapse = ";"),
+  country = "BE",
+  gadmGid = "BEL.2_1", # Flanders
+  year = lubridate::year(Sys.Date()),
+  eventDate = sprintf("%s,%s",start_date,Sys.Date())
+)
+# Get timestamp of the query
+query_datetime <- Sys.time()
+# Get the data
+cray_df <- cray_gbif$data
+```
+
+# Recent 
+
+## Column
+
+### Row {height=25%}
+
+```{r}
+#| content: valuebox
+#| title: Date of the most recent observation
+last_obs <- cray_df |>
+  dplyr::arrange(desc(eventDate)) |>
+  dplyr::slice_head(n = 1)
+date_last_obs <- last_obs$eventDate
+
+list(
+  color = "primary",
+  value = date_last_obs
+)
+```
+
+```{r}
+#| content: valuebox
+#| title: Observations in the last month
+
+limit_datetime <- Sys.Date() - lubridate::dmonths(1)
+n_obs_last_month <- cray_df |>
+  dplyr::filter(eventDate >= limit_datetime) |>
+  nrow()
+
+list(
+  color = "secondary",
+  value = n_obs_last_month
+)
+```
+
+### Row {.tabset}
+
+```{r}
+#| title: Number of observations per month and species
+
+n_obs_per_month_species <-
+  cray_df |>
+  count(year, month, species) |>
+  # Combine year and month to a single date
+  mutate(date = as.Date(paste0(year, "-", month, "-01"))) |>
+  arrange(date, species) |>
+  relocate(date,species, n, everything())
+p <- ggplot2::ggplot(n_obs_per_month_species) +
+  geom_col(aes(x = date, y = n, fill = species)) +
+  # Use inferno colors for the species
+  scale_fill_viridis_d(option = "inferno")
+plotly::ggplotly(p)
+```
+
+
+```{r}
+#| title: The 10 most recent observations
+recent_obs <- cray_df |>
+  dplyr::arrange(desc(eventDate)) |>
+  dplyr::slice_head(n = 10) |>
+  dplyr::select(eventDate, species, stateProvince, municipality)
+DT::datatable(recent_obs)
+```
+
+## Column
+
+```{r}
+#| title: 100 most recent observations
+
+# Create a spatial dataframe from the cray_df dataframe
+cray_sf <- sf::st_as_sf(cray_df,
+                        coords = c("decimalLongitude", "decimalLatitude"),
+                        crs = 4326)
+
+# Create a palette that maps species to colors
+pal <- colorFactor("inferno", cray_sf$species)
+
+# Create leaflet map with the 100 most recent observations
+cray_sf |>
+  dplyr::arrange(desc(eventDate)) |>
+  dplyr::slice_head(n = 100) |>
+  leaflet() |>
+  leaflet::addTiles() |>
+  leaflet::setView(lng = 4.26,lat = 51.00, zoom = 7) |>
+  leaflet::addCircleMarkers(
+    popup = ~paste0(cray_sf$eventDate, ": ", cray_sf$species),
+    color = pal(cray_sf$species),
+    stroke = FALSE,
+    fillOpacity = 0.5,
+    radius = 4
+  ) |>
+  leaflet::addLegend(pal = pal, values = ~species, position = "bottomright")
+```
+
+# Data {orientation=rows}
+
+::: {.card}
+
+```{r}
+details_df <- cray_df |>
+  dplyr::select(
+    key,
+    eventDate,
+    species,
+    individualCount,
+    decimalLatitude,
+    decimalLongitude,
+    stateProvince,
+    municipality,
+    recordedBy,
+    license
+  )
+DT::datatable(details_df)
+```
+
+
+Data retrieved from the Global Biodiversity Information Facility
+[GBIF](https://www.gbif.org) at `r lubridate::as_datetime(query_datetime)`.
+For more info about a specific observation, add the `key` value to the
+prefix `https://www.gbif.org/occurrence/`, e.g.
+[`https://www.gbif.org/occurrence/6063643450`](https://www.gbif.org/occurrence/6063643450).
+:::
