@@ -6,6 +6,7 @@ library(tidyverse)      # to do data science
 library(plotly)         # to create interactive web-based graphs
 library(sf)             # to work with geospatial vector data
 library(leaflet)        # to create dynamic maps
+library(viridis)        # to get the inferno color palette
 library(DT)             # to display data frames as interactive HTML tables
 
 crayfishes <- data.frame(
@@ -39,6 +40,10 @@ cray_gbif <- rgbif::occ_search(
 query_datetime <- Sys.time()
 # Get the data
 cray_df <- cray_gbif$data
+
+
+
+# CHALLENGE 1 ####
 
 ## Chart 1 - left - Plot per date (year/month) and species ####
 n_obs_per_month_species <-
