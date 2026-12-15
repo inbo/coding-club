@@ -12,6 +12,7 @@ library(rgbif)          # to get GBIF data
 library(tidyverse)      # to do datascience
 library(here)           # to work easily with paths
 library(sf)             # to work with geospatial vector data
+library(viridis)        # to get the inferno color palette
 library(leaflet)        # to make dynamic maps
 ```
 
@@ -39,16 +40,15 @@ crayfishes <- data.frame(
 ```
 
 ```{r}
-# Get start eventDate
-start_date <- lubridate::as_date(Sys.Date() - lubridate::dyears(1))
 # Get occurrences from GBIF
 cray_gbif <- rgbif::occ_search(
   taxonKey = paste(crayfishes$taxonKey, collapse = ";"),
   country = "BE",
   gadmGid = "BEL.2_1", # Flanders
-  year = lubridate::year(Sys.Date()),
-  eventDate = sprintf("%s;%s",start_date,Sys.Date())
+  year = lubridate::year(Sys.Date())
 )
+# Get timestamp of the query
+query_datetime <- Sys.time()
 # Get the data
 cray_df <- cray_gbif$data
 ```
