@@ -6,7 +6,7 @@ library(tidyverse)      # to do data science
 library(plotly)         # to create interactive web-based graphs
 library(sf)             # to work with geospatial vector data
 library(leaflet)        # to create dynamic maps
-library(viridis)        # to get the inferno color palette
+library(viridis)        # to use the inferno color palette
 library(DT)             # to display data frames as interactive HTML tables
 
 crayfishes <- data.frame(
@@ -80,6 +80,7 @@ cray_sf |>
   dplyr::arrange(desc(eventDate)) |>
   dplyr::slice_head(n = 100) |>
   leaflet() |>
+  leaflet::addTiles() |>
   leaflet::setView(lng = 4.26,lat = 51.00, zoom = 6) |>
   leaflet::addCircleMarkers(
     popup = ~paste0(cray_sf$eventDate, ": ", cray_sf$species),
