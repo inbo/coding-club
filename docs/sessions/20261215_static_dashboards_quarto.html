@@ -233,6 +233,7 @@ library(tidyverse)      # to do datascience
 library(plotly)         # to create interactive web-based graphs
 library(sf)             # to work with geospatial vector data
 library(leaflet)        # to make dynamic maps
+library(viridis)        # to use the inferno color palette
 library(DT)             # to display data frames as interactive(!) HTML tables
 ```
 
@@ -299,7 +300,6 @@ class: left, top
 Up to now, we developed a single-page dashboard. Use the code in 20261215_challenges.R under "Challenge 3" to transform it to a two-page dashboard as described here below. You can save the qmd document as `20261215_alien_crayfishes_v3.qmd`.
 
 1. Add a second page with a table showing all the records. Name the first page "Recent". Name the second page "Data".
-
 2. In page 2, add text content within the cell. The markdown text to add is provided in 20261215_challenges.R as comment (lines start with `#`).
 3. There is still no INBO style for Quarto dashboards. Do you want to have it? I created a GitHub [issue](https://github.com/inbo/flandersqmd/issues/26) to ask it: give it a 👍 to show your interest. In the meantime, play with the available [themes](https://quarto.org/docs/dashboards/theming.html) and choose the one you like the most.
 4. Add yourself as author. Add a logo to the navigation bar. Use the link in the code as path: no need to download it! Add also the `leaf` icon on the right side of the navigation bar as hyperlink to the the INBO homepage (see link in code). Add also the Linkedin navigation button which should refer to INBO's Linkedin page (see code). Tip: check the [Navigation](https://quarto.org/docs/dashboards/layout.html#navigation) section.
@@ -326,15 +326,21 @@ Publish the dashboard. Until 2025 we were doing it using RPubs. However,   [RPub
 Click on `Publish` -> Choose `Posit Connect Cloud` -> Choose `Publish finished docuemnt only`. An authentication will open. You need a free account to publish the dashboard.
 Your dashboard will be published on Posit Connect Cloud and you will get a link to share it with others. Do you need to update it? Just click on `Publish` again. The link will be preserved. You can also delete it from Posit Connect Cloud.
 
-.center[![:scale 90%]({{ site.baseurl}}/assets/images/20261215/20261215_posit_connect_cloud.png)]
+.center[![:scale 60%]({{ site.baseurl}}/assets/images/20261215/20261215_posit_connect_cloud.png)]
+
+This slide has been sensibly updated few hours after the coding club session of Dec 15, 2026.
 
 ---
 class: left, top
 
 # Bonus Challenge 1 - Publish the dashboard
 
+🚀 I succeeded to publish the dashboard on Posit Connect Cloud: 🚀
+
+<small>https://01a279af-1b1a-1fc4-0049-e914b642f420.share.connect.posit.cloud/</small>
 
 .center[![:scale 100%]({{ site.baseurl}}/assets/images/20261215/20261215_screenshot_output_bonus_challenge1.png)]
+<small>This slide has been added a few hours after the coding club session of Dec 15, 2026.</small>
 
 ---
 class: left, top
@@ -361,9 +367,9 @@ class: left, top
 
 # Resources
 
-- Edited video recording will be available soon.
-- Solutions as Quarto files (qmd extension): [Challenge 1](https://github.com/inbo/coding-club/blob/main/src/20261215/20261215_alien_crayfishes_v1.qmd), [Challenge 2](https://github.com/inbo/coding-club/blob/main/src/20261215/20261215_alien_crayfishes_v2.qmd) and [Challenge 3](https://github.com/inbo/coding-club/blob/main/src/20261215/20261215_alien_crayfishes_v3.qmd). You can opt to download the solutions (`qmd` files) automatically by using `inborutils::setup_codingclub_session("20261215")`.
-. See the correspondent rendered and online published dashboards: [dashboard 1](https://01a27a28-55bc-fa4f-24dd-862b7bd3e1e6.share.connect.posit.cloud/), [dashboard 2](https://01a27a42-168b-cb22-e634-af25ccb342e1.share.connect.posit.cloud/) and [dashboard 3](https://01a279af-1b1a-1fc4-0049-e914b642f420.share.connect.posit.cloud/).
+- Solutions as Quarto files (qmd extension): [Challenge 1](https://github.com/inbo/coding-club/blob/main/src/20261215/20261215_alien_crayfishes_v1.qmd), [Challenge 2](https://github.com/inbo/coding-club/blob/main/src/20261215/20261215_alien_crayfishes_v2.qmd) and [Challenge 3](https://github.com/inbo/coding-club/blob/main/src/20261215/20261215_alien_crayfishes_v3.qmd). You can opt to download the solutions automatically by using `inborutils::setup_codingclub_session("20261215")`.
+- See the correspondent rendered and online published dashboards: [dashboard 1](https://01a27a28-55bc-fa4f-24dd-862b7bd3e1e6.share.connect.posit.cloud/), [dashboard 2](https://01a27a42-168b-cb22-e634-af25ccb342e1.share.connect.posit.cloud/) and [dashboard 3](https://01a279af-1b1a-1fc4-0049-e914b642f420.share.connect.posit.cloud/).
+- Edited [video recording]() is available on YouTube. From September 2026 we have switched to YouTube. Check the [INBO Coding Club playlist](https://www.youtube.com/playlist?list=PLe0S6mqrTKNE). All previous recordings will continue to be available on [our vimeo channel](https://vimeo.com/user/8605285/folder/1978815).
 - [Quarto](https://quarto.org/) homepage.
 - [Quarto Dashboards](https://quarto.org/docs/dashboards/) documentation.
 - Examples of static dashboard in R with Quarto:
