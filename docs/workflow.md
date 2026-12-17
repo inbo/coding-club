@@ -60,7 +60,7 @@ __Remark__, when creating links to other files, make sure to use the [jekyll lin
 
 *   Upload the `YYYYMMDD_challenges_solutions.R` file to the [src](https://github.com/inbo/coding-club/tree/master/src) folder.
 *   Edit the video recording of the coding club session.
-*   Publish video on the INBO channel in the dedicated playlist called "INBO Coding Club". (Title and settings in template below).
+*   Publish video on the INBO channel in the dedicated playlist called "INBO coding club". (Title and settings in template below).
 *   Update the [session overview page](https://github.com/inbo/coding-club/blob/main/docs/sessions/index.md) with the link to the video.
 *   Send an email to all coding club members to announce that the solutions and the video are online.
 
@@ -156,7 +156,7 @@ Use the badge used in the slides at the beginning of each coding club session. E
 
 Playlists:
 
-INBO Coding Club
+INBO coding club
 
 
 Public:
@@ -164,7 +164,7 @@ Public:
 ✅ Yes, this video is made for children
 
 
-Folder: INBO Coding Club
+Folder: INBO coding club
 
 
 #### Video elements

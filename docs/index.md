@@ -1,4 +1,4 @@
-# INBO Coding club
+# INBO coding club
 
 ## Introduction
 
@@ -6,7 +6,7 @@ Welcome to the INBO coding club, a peer-learning R-group. In January 2018, inspi
 
 It required a mission to be trustworthy:
 
-> The INBO Coding Club unites all ecologists, researchers and coders  who want to develop their (R) programming skills in a pleasant and supportive environment in order to replace the fear for coding with inspiration and motivation to learn.
+> The INBO coding club unites all ecologists, researchers and coders  who want to develop their (R) programming skills in a pleasant and supportive environment in order to replace the fear for coding with inspiration and motivation to learn.
 
 ### So, what does this mean?
 
@@ -61,7 +61,7 @@ More specifically, the core team takes care of:
 
 Check the [workflow page]({{ site.baseurl }}{% link workflow.md  %}) to see the step-by-step workflow to organize an INBO coding club.
 
-### How to become a member of the INBO Coding Club?
+### How to become a member of the INBO coding club?
 
 For INBO Employees
 
